@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -38,7 +39,8 @@ namespace backPadaria.Services
                             Console.WriteLine("Opção Invalida");
                             break;
                     }
-                }catch (Exception ex)
+                }
+                catch (Exception ex)
                 {
                     Console.WriteLine($"\nErro na venda {ex.Message} ");
                     Console.WriteLine("\nPressione uma tecla para continuar ...");
@@ -46,7 +48,7 @@ namespace backPadaria.Services
                 }
             }
         }
-    public static void iniciarNovaVenda()
+        public static void iniciarNovaVenda()
         {
             Console.WriteLine("------ Nova Venda ------");
 
@@ -58,7 +60,7 @@ namespace backPadaria.Services
 
             Console.WriteLine("ID do cliente (Pressione Enter se nao quiser se identificar)");
             int idCliente = 0;
-            
+
             int.TryParse(Console.ReadLine(), out idCliente);
 
             Cliente clienteVenda = Cliente.listarPorId(idCliente);
@@ -78,10 +80,10 @@ namespace backPadaria.Services
 
                 int.TryParse(Console.ReadLine(), out int idProduto);
 
-                if(idProduto == 0)
+                if (idProduto == 0)
                 {
                     adicionarMais = false;
-                    continue; 
+                    continue;
                 }
 
                 Produto produto = Produto.listarPorId(idProduto);
@@ -92,7 +94,7 @@ namespace backPadaria.Services
                     continue;
                 }
 
-                Console.Write($"Quantidade de {produto.Nome} | Preço {produto.Preco:c}");
+                Console.Write($"Qual a quantidade de {produto.Nome} | Preço {produto.Preco:c} desejada: ");
                 int.TryParse(Console.ReadLine(), out int qtdProduto);
 
                 if (qtdProduto >= 0)
@@ -100,7 +102,7 @@ namespace backPadaria.Services
 
                     compraAtiva.AdicionarItem(produto, qtdProduto);
                     Console.WriteLine($"Total: {compraAtiva.CalcularTotal()}");
-                                
+
                 }
             }
             // Encerra o laço de Produtos
@@ -114,9 +116,9 @@ namespace backPadaria.Services
                 Console.WriteLine("\n ------ RESUMO DA VENDA ------");
                 foreach (var item in compraAtiva.Itens)
                 {
-                    Console.WriteLine($"ID: {item.ProdutoId}" + 
-                        $"| QTD: {item.Quantidade} " + 
-                        $"| Preço Unit: {item.PrecoCobrado} " + 
+                    Console.WriteLine($"ID: {item.ProdutoId}" +
+                        $"| QTD: {item.Quantidade} " +
+                        $"| Preço Unit: {item.PrecoCobrado} " +
                         $"| Subtotal: {item.CalcularSubtotal():c}");
                 }
 
@@ -127,7 +129,80 @@ namespace backPadaria.Services
                 Console.WriteLine("-----------------------------------");
             }
 
+
+            Console.ReadKey();
+
+
+            bool sair = false;
+
+            while (!sair)
+            {
+                Console.Clear();
+
+                Console.WriteLine("===== Formas de Pagamento =====");
+                Console.WriteLine("1 - Cartão de crédito");
+                Console.WriteLine("2 - Cartão de débito");
+                Console.WriteLine("3 - Pix");
+                Console.WriteLine("0 - Voltar");
+                Console.WriteLine("===============================");
+                Console.Write("Digite uma opção: ");
+
+                string? opcao = Console.ReadLine();
+
+                try
+                {
+                    switch (opcao)
+                    {
+                        case "1":
+                            CartaoCreditoMenu();
+                            sair = true;
+                            break;
+
+                        case "2":
+                            CartaoDebitoMenu();
+                            sair = true;
+                            break;
+
+                        case "3":
+                            PixMenu();
+                            sair = true;
+                            break;
+
+                        case "0":
+                            sair = true;
+                            break;
+
+                        default:
+                            Console.WriteLine("Opção inválida.");
+                            Console.ReadKey();
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"\n[ERRO DE VALIDAÇÃO]: {ex.Message}");
+                    Console.ReadKey();
+                }
+            }
+        }
+
+        public static void CartaoCreditoMenu()
+        {
+            Console.WriteLine("Cartão de Crédito");
+            Console.ReadKey();
+        }
+
+        public static void CartaoDebitoMenu()
+        {
+            Console.WriteLine("Cartão de Débito");
+            Console.ReadKey();
+        }
+
+        public static void PixMenu()
+        {
+            Console.WriteLine("Pix");
             Console.ReadKey();
         }
     }
 }
+

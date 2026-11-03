@@ -106,7 +106,7 @@ namespace backPadaria
             //ClienteService.menuCliente();
             //LoginFuncionario login = new LoginFuncionario(1, "jp_padoca@padariapaoecia.com.br", "deumaoito", "Diretor");
 
-            VendaService.MenuVendas();
+           VendaService.MenuVendas();
 
         }
     }
