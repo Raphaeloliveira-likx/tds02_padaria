@@ -63,6 +63,8 @@ namespace backPadaria.Model
 
             using (var cmd = new MySqlCommand("sp_InserirCompra"))
             {
+
+                cmd.CommandType = System.Data.CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("p_DataHora", compra.DataHora);
                 cmd.Parameters.AddWithValue("p_FuncionarioId", compra.FuncionarioId);
                 cmd.Parameters.AddWithValue("p_ClienteId", compra.ClienteId);
