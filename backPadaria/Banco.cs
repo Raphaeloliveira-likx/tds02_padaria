@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 public static class Banco
 {
-    private static string stringConnection = "Server=10.91.45.55;Port=3306;Database=padaria_bd;Uid=Likx;Pwd=123456";
+        private static string stringConnection = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING") ?? throw new InvalidOperationException("Defina a variável de ambiente DB_CONNECTION_STRING com a conexão do MySQL/MariaDB.");
 
     public static void connectAndTest()
     {
