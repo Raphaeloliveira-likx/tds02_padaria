@@ -27,7 +27,7 @@ Sistema para a gestão de uma padaria, com login de funcionário e registro de v
 
 1. Instale o .NET 9 SDK e um servidor MySQL/MariaDB.
 2. Crie o banco de dados `padaria_bd` e as tabelas do projeto.
-3. Ajuste os dados da conexão em `backPadaria/Banco.cs`.
+3. Defina a variável de ambiente DB_CONNECTION_STRING com a conexão do MySQL/MariaDB antes de executar o projeto.
 4. Abra `tds02_padaria.sln` no Visual Studio ou execute:
 
    ```bash
